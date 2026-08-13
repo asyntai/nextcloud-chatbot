@@ -67,10 +67,6 @@ asyntai/
 
 
 
-App settings also live in APCu, which is not shared between the command line
-and the web server. A setting changed with `occ` reaches the pages a second or
-two later. Settings changed on the settings page apply at once, because that
-runs inside the web server.
 
 ## Support
 
