@@ -65,22 +65,7 @@ asyntai/
   l10n/de.json, l10n/de.js                         German
 ```
 
-## Notes for developers
 
-Three Nextcloud rules shape this code. Each one was found by testing.
-
-1. **Two events, not one.** Nextcloud fires `BeforeLoginTemplateRenderedEvent`
-   for the login screen and `BeforeTemplateRenderedEvent` for every other page,
-   including public share pages. An app that listens to only one of them misses
-   half the site.
-2. **The content security policy blocks the widget.** Nextcloud refuses every
-   outside address by default. Without `AddContentSecurityPolicyListener` the
-   chat draws itself and then fails silently, because it cannot reach the
-   service. Only the two Asyntai addresses are opened, and only while the chat
-   is switched on.
-3. **App registration is cached.** After changing `Application.php` you must run
-   `occ app:disable asyntai && occ app:enable asyntai`. Copying the file is not
-   enough, and the old code keeps running with no error message.
 
 App settings also live in APCu, which is not shared between the command line
 and the web server. A setting changed with `occ` reaches the pages a second or
